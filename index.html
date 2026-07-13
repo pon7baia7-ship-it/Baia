@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Поздравить Байамана</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --violet: #7c3cff;
+      --cyan:   #00d4ff;
+      --pink:   #ff5df7;
+      --surface: rgba(12, 10, 35, 0.75);
+      --border:  rgba(255,255,255,0.11);
+      --text:    #e8eaff;
+      --muted:   rgba(200,208,255,0.50);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
+      overflow: hidden;
+      color: var(--text);
+      background: #04030f;
+    }
+
+    .nebula {
+      position: fixed; border-radius: 50%;
+      filter: blur(90px); z-index: 0;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .n1 { width:520px; height:520px; top:-160px; right:-130px;
+          background: radial-gradient(circle,#7c3cff,transparent 70%); opacity:.2; }
+    .n2 { width:420px; height:420px; bottom:-120px; left:-110px;
+          background: radial-gradient(circle,#00d4ff,transparent 70%); opacity:.16; animation-delay:-9s; }
+    .n3 { width:320px; height:320px; top:42%; left:28%;
+          background: radial-gradient(circle,#ff5df7,transparent 70%); opacity:.09; animation-delay:-5s; }
+    @keyframes drift {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(28px,18px) scale(1.07); }
+    }
+
+    .star-field { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+    .star {
+      position:absolute; border-radius:50%; background:white;
+      animation: twinkle var(--d,3s) ease-in-out infinite alternate;
+      animation-delay: var(--dl,0s);
+    }
+    @keyframes twinkle {
+      from { opacity:var(--lo,.2); transform:scale(1); }
+      to   { opacity:var(--hi,.8); transform:scale(1.4); }
+    }
+
+    .shoot {
+      position:fixed; width:110px; height:1.5px;
+      background:linear-gradient(90deg,white,transparent);
+      border-radius:999px; z-index:1; opacity:0;
+      animation: shoot 10s linear infinite;
+    }
+    .shoot:nth-child(2) { animation-delay:4s; }
+    .shoot:nth-child(3) { animation-delay:7.5s; }
+    @keyframes shoot {
+      0%  { left:-150px; opacity:0; transform:rotate(-18deg); }
+      4%  { opacity:1; }
+      30% { opacity:0; }
+      100%{ left:110vw; opacity:0; transform:rotate(-18deg); }
+    }
+
+    .planet {
+      position:fixed; width:210px; height:210px;
+      right:-52px; top:44px; border-radius:50%;
+      background: conic-gradient(from 200deg,#130d50,#7c3cff 28%,#c084fc 48%,#00d4ff 63%,#130d50 78%);
+      box-shadow: 0 0 0 1px rgba(124,60,255,.3), 0 0 65px rgba(124,60,255,.4),
+                  inset -38px -18px 55px rgba(0,0,0,.65);
+      z-index:1; animation:floatP 7s ease-in-out infinite alternate;
+    }
+    .planet::before {
+      content:''; position:absolute; inset:0; border-radius:50%;
+      background: radial-gradient(circle at 34% 32%,rgba(255,255,255,.13),transparent 58%);
+    }
+    .planet::after {
+      content:''; position:absolute;
+      width:330px; height:58px;
+      border:2px solid rgba(192,132,252,.28);
+      border-radius:50%; left:-58px; top:78px;
+      transform:rotate(-22deg);
+      box-shadow: 0 0 12px rgba(192,132,252,.12);
+    }
+    @keyframes floatP {
+      from { transform:translateY(0); }
+      to   { transform:translateY(22px); }
+    }
+
+    .rocket {
+      position:fixed; font-size:38px; z-index:2;
+      filter: drop-shadow(0 0 10px rgba(0,212,255,.6));
+      animation: rocketFly 14s linear infinite;
+    }
+    @keyframes rocketFly {
+      0%  { left:-80px; bottom:55px; transform:rotate(12deg); opacity:0; }
+      4%  { opacity:1; }
+      93% { opacity:1; }
+      100%{ left:calc(100vw + 100px); bottom:500px; transform:rotate(12deg); opacity:0; }
+    }
+
+    .container {
+      position:relative; z-index:2;
+      min-height:100vh;
+      display:flex; align-items:center; justify-content:center;
+      padding:24px;
+    }
+
+    .card, .pay-card {
+      width: min(510px,100%);
+      padding: 48px 36px;
+      border-radius: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(28px) saturate(1.5);
+      box-shadow:
+        0 2px 0 rgba(255,255,255,.06) inset,
+        0 36px 90px rgba(0,0,0,.65),
+        0 0 0 1px rgba(124,60,255,.12);
+      text-align: center;
+      animation: fadeUp .65s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(42px) scale(.97); }
+      to   { opacity:1; transform:translateY(0) scale(1); }
+    }
+
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:6px;
+      font-size:11px; font-weight:700; letter-spacing:.13em;
+      text-transform:uppercase; color:var(--cyan);
+      background:rgba(0,212,255,.08);
+      border:1px solid rgba(0,212,255,.22);
+      padding:5px 13px; border-radius:999px;
+      margin-bottom:22px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 8.5vw, 56px);
+      font-weight:800; line-height:1.06; margin-bottom:14px;
+      background: linear-gradient(135deg,#fff 0%,#c4d4ff 35%,#b87cff 65%,#00d4ff 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+
+    .sub {
+      font-size:15.5px; color:var(--muted); line-height:1.65; margin-bottom:36px;
+    }
+
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      border:none; cursor:pointer;
+      padding:15px 38px; border-radius:999px;
+      color:white; font-family:'Space Grotesk',sans-serif;
+      font-size:17px; font-weight:700; letter-spacing:.025em;
+      background:linear-gradient(135deg,var(--violet),#a259ff,var(--cyan));
+      background-size:200% 200%;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.1) inset,
+        0 5px 28px rgba(124,60,255,.5);
+      transition:all .22s ease;
+      animation:gradShift 5s ease infinite;
+    }
+    @keyframes gradShift {
+      0%,100%{ background-position:0 50%; }
+      50%    { background-position:100% 50%; }
+    }
+    .btn:hover {
+      transform:translateY(-3px) scale(1.03);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.14) inset,
+        0 10px 42px rgba(124,60,255,.6),
+        0 0 28px rgba(0,212,255,.28);
+    }
+    .btn:active { transform:translateY(-1px) scale(1.01); }
+
+    .pay-card { display:none; }
+    .pay-card.active { display:block; }
+
+    .bank-pill {
+      display:inline-flex; align-items:center; gap:10px;
+      padding:7px 16px 7px 7px; border-radius:999px;
+      background:rgba(255,255,255,.07);
+      border:1px solid var(--border); margin-bottom:20px;
+    }
+    .bank-pill img { width:34px; height:34px; border-radius:9px; object-fit:cover; }
+    .bank-pill span { font-size:14px; font-weight:600; }
+
+    .sum-label {
+      font-size:12px; font-weight:600; letter-spacing:.1em;
+      text-transform:uppercase; color:var(--muted); margin-bottom:6px;
+    }
+    .sum-text {
+      font-family:'Space Mono',monospace;
+      font-size: clamp(38px, 9.5vw, 58px);
+      font-weight:700; line-height:1; margin-bottom:28px;
+      background:linear-gradient(120deg,#fff,var(--cyan));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+      filter: drop-shadow(0 0 18px rgba(0,212,255,.38));
+    }
+
+    .qr-wrap {
+      position:relative; display:inline-block; margin-bottom:22px;
+    }
+    .qr-wrap::before {
+      content:''; position:absolute; inset:-3px; border-radius:30px;
+      background:linear-gradient(135deg,var(--violet),var(--cyan),var(--pink));
+      z-index:-1;
+      animation:hueRot 5s linear infinite;
+    }
+    @keyframes hueRot {
+      from { filter:hue-rotate(0deg); }
+      to   { filter:hue-rotate(360deg); }
+    }
+    .qr-wrap img {
+      width:186px; height:186px;
+      object-fit:cover; border-radius:26px;
+      display:block; background:white;
+    }
+
+    .qr-hint { font-size:13px; color:var(--muted); margin-bottom:10px; }
+    .payment-hint {
+      font-size:13px; color:var(--muted); margin-bottom:16px;
+      line-height:1.5;
+    }
+
+    .btn-dl {
+      background:linear-gradient(135deg,#0b0920,#13103a);
+      border:1px solid rgba(0,212,255,.32);
+      box-shadow: 0 4px 20px rgba(0,0,0,.45), 0 0 18px rgba(0,212,255,.08);
+      color:var(--cyan);
+    }
+    .btn-dl:hover {
+      border-color:rgba(0,212,255,.55);
+      box-shadow: 0 8px 30px rgba(0,0,0,.5), 0 0 30px rgba(0,212,255,.22);
+      color:white;
+    }
+
+    .back-btn {
+      display:block; width:100%; background:transparent; border:none;
+      cursor:pointer; font-family:'Space Grotesk',sans-serif;
+      font-size:14px; color:var(--muted);
+      margin-top:16px; padding:6px;
+      border-radius:8px; transition:color .18s;
+      text-align:center;
+    }
+    .back-btn:hover { color:var(--text); }
+
+    .modal {
+      position:fixed; inset:0; display:none;
+      align-items:flex-end; justify-content:center;
+      background:rgba(0,0,0,.72); backdrop-filter:blur(8px);
+      z-index:10;
+    }
+    .modal.active { display:flex; }
+
+    .modal-box {
+      width:min(490px,100%);
+      padding:28px 22px 38px;
+      border-radius:32px 32px 0 0;
+      background:linear-gradient(180deg,#0f0c2a 0%,#0c0920 100%);
+      border:1px solid var(--border); border-bottom:none;
+      box-shadow: 0 -4px 60px rgba(124,60,255,.28),
+                  0 0 0 1px rgba(255,255,255,.04) inset;
+      animation:slideUp .38s cubic-bezier(.22,1,.36,1);
+      text-align:center;
+    }
+    @keyframes slideUp {
+      from { transform:translateY(100%); opacity:0; }
+      to   { transform:translateY(0);    opacity:1; }
+    }
+    .handle {
+      width:40px; height:4px; background:rgba(255,255,255,.14);
+      border-radius:999px; margin:0 auto 24px;
+    }
+    .modal-box h2 { font-size:21px; font-weight:700; margin-bottom:20px; }
+
+    .banks { display:grid; gap:11px; margin-bottom:14px; }
+    .bank-btn {
+      display:flex; align-items:center; gap:15px; width:100%;
+      padding:15px 17px; border-radius:20px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.05);
+      color:var(--text); font-family:'Space Grotesk',sans-serif;
+      font-size:17px; font-weight:700; cursor:pointer;
+      transition:all .18s ease;
+    }
+    .bank-btn:hover {
+      background:rgba(124,60,255,.16); border-color:rgba(124,60,255,.42);
+      transform:translateY(-2px); box-shadow:0 8px 24px rgba(124,60,255,.18);
+    }
+    .bank-btn img { width:50px; height:50px; border-radius:13px; object-fit:cover; box-shadow:0 4px 12px rgba(0,0,0,.3); }
+    .arrow { margin-left:auto; opacity:.35; font-size:20px; transition:all .18s; }
+    .bank-btn:hover .arrow { opacity:1; transform:translateX(4px); }
+
+    .amounts { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-bottom:14px; }
+    .amount {
+      padding:13px 6px; border-radius:15px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.05);
+      color:var(--text); font-family:'Space Grotesk',sans-serif;
+      font-size:15px; font-weight:600; cursor:pointer; transition:all .17s ease;
+    }
+    .amount:hover {
+      background:rgba(124,60,255,.2); border-color:rgba(124,60,255,.48);
+      color:white; transform:scale(1.05);
+      box-shadow:0 4px 14px rgba(124,60,255,.22);
+    }
+
+    .close {
+      display:block; background:transparent; border:none; cursor:pointer;
+      font-family:'Space Grotesk',sans-serif; font-size:14px;
+      color:var(--muted); margin-top:6px; width:100%; padding:8px;
+      transition:color .18s;
+    }
+    .close:hover { color:var(--text); }
+  </style>
+</head>
+<body>
+
+  <div class="nebula n1"></div>
+  <div class="nebula n2"></div>
+  <div class="nebula n3"></div>
+  <div class="star-field" id="sf"></div>
+  <div class="shoot" style="top:12%"></div>
+  <div class="shoot" style="top:30%"></div>
+  <div class="shoot" style="top:62%"></div>
+  <div class="planet"></div>
+  <div class="rocket">🚀</div>
+
+  <main class="container">
+
+    <section class="card" id="mainCard">
+      <div class="eyebrow">✨ Космическое поздравление</div>
+      <h1>Поздравить<br>Байамана</h1>
+      <p class="sub">Выбери банк и сумму — и отправь<br>поздравление к звёздам</p>
+      <button class="btn" onclick="openBankModal()">🎁 Поздравить</button>
+    </section>
+
+    <section class="pay-card" id="payCard">
+      <div class="bank-pill">
+        <img id="bankLogo" src="" alt="Банк">
+        <span id="bankNameText">MBank</span>
+      </div>
+      <div class="sum-label">Сумма поздравления</div>
+      <div class="sum-text" id="selectedAmount">100 сом</div>
+      <div class="qr-wrap">
+        <img src="photo_2026-06-27_22-35-24.jpg" alt="QR-код" id="qrImage">
+      </div>
+      <p class="qr-hint">Отсканируй QR-код или скачай фото 👆</p>
+      <p class="payment-hint" id="paymentHint">Ссылка на оплату будет здесь</p>
+      <a class="btn btn-dl" id="payLinkBtn" href="#" target="_blank" rel="noopener">💳 Оплатить</a>
+      <button class="btn btn-dl" onclick="downloadQR()" style="margin-top:12px;">⬇️ Скачать QR-код</button>
+      <button class="back-btn" onclick="goBack()">← Назад</button>
+    </section>
+
+  </main>
+
+  <div class="modal" id="bankModal">
+    <div class="modal-box">
+      <div class="handle"></div>
+      <h2>Выбери банк</h2>
+      <div class="banks">
+        <button class="bank-btn" onclick="chooseBank('MBank')">
+          <img src="https://play-lh.googleusercontent.com/xf5_bSz5pNxQHd2K9yig3wM8LAaDigaLhMWdjsVKwSPW0CoyFXoJNUr7Iix1hzTgyg0" alt="MBank">
+          <span>MBank</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="bank-btn" onclick="chooseBank('О!Банк')">
+          <img src="https://play-lh.googleusercontent.com/ZNZIBhYLAFKo5dZVTcLq5bLGKGyQXysxJrbrXZyeB6APYJWIs4zn1Ju9P3diZbhOIj0" alt="О!Банк">
+          <span>О!Банк</span>
+          <span class="arrow">›</span>
+        </button>
+      </div>
+      <button class="close" onclick="closeBankModal()">Закрыть</button>
+    </div>
+  </div>
+
+  <div class="modal" id="amountModal">
+    <div class="modal-box">
+      <div class="handle"></div>
+      <h2>Выбери сумму</h2>
+      <div class="amounts">
+        <button class="amount" onclick="chooseAmount(100)">100 сом</button>
+        <button class="amount" onclick="chooseAmount(200)">200 сом</button>
+        <button class="amount" onclick="chooseAmount(300)">300 сом</button>
+        <button class="amount" onclick="chooseAmount(400)">400 сом</button>
+        <button class="amount" onclick="chooseAmount(500)">500 сом</button>
+        <button class="amount" onclick="chooseAmount(1000)">1000 сом</button>
+        <button class="amount" onclick="chooseAmount(2000)">2000 сом</button>
+        <button class="amount" onclick="chooseAmount(5000)">5000 сом</button>
+        <button class="amount" onclick="chooseAmount(10000)">10 000 сом</button>
+      </div>
+      <button class="close" onclick="closeAmountModal()">Закрыть</button>
+    </div>
+  </div>
+
+  <script>
+    const sf = document.getElementById('sf');
+    for (let i = 0; i < 150; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const sz = Math.random() * 2 + 0.4;
+      s.style.cssText = `
+        left:${(Math.random()*100).toFixed(2)}%;
+        top:${(Math.random()*100).toFixed(2)}%;
+        width:${sz}px; height:${sz}px;
+        --lo:${(Math.random()*.3+.08).toFixed(2)};
+        --hi:${(Math.random()*.45+.5).toFixed(2)};
+        --d:${(Math.random()*4+2).toFixed(1)}s;
+        --dl:${(Math.random()*7).toFixed(1)}s;
+      `;
+      sf.appendChild(s);
+    }
+
+    const bankModal   = document.getElementById('bankModal');
+    const amountModal = document.getElementById('amountModal');
+    const mainCard    = document.getElementById('mainCard');
+    const payCard     = document.getElementById('payCard');
+    const sumText     = document.getElementById('selectedAmount');
+    const bankLogo    = document.getElementById('bankLogo');
+    const bankNameEl  = document.getElementById('bankNameText');
+    const paymentHint = document.getElementById('paymentHint');
+    const payLinkBtn  = document.getElementById('payLinkBtn');
+
+    const banks = {
+      'MBank': {
+        logo:'https://play-lh.googleusercontent.com/xf5_bSz5pNxQHd2K9yig3wM8LAaDigaLhMWdjsVKwSPW0CoyFXoJNUr7Iix1hzTgyg0',
+        qr:'mbank_qr.jpg',
+        paymentLinks: {
+          100: 'https://app.mbank.kg/qr/#00020101021132500012c2c.mbank.kg01020210129967032801821202111302115204999953034175405100005910BAIAMAN%20R.63046ae6',
+          200: 'https://app.mbank.kg/qr/#00020101021132500012c2c.mbank.kg01020210129967032801821202111302115204999953034175405200005910BAIAMAN%20R.6304654d',
+          300: 'https://app.mbank.kg/qr/#00020101021132500012c2c.mbank.kg01020210129967032801821202111302115204999953034175405300005910BAIAMAN%20R.630487df',
+          400: 'https://app.mbank.kg/qr/#00020101021132500012c2c.mbank.kg01020210129967032801821202111302115204999953034175405400005910BAIAMAN%20R.63047ee4',
+          500: 'https://app.mbank.kg/qr/#00020101021132500012c2c.mbank.kg01020210129967032801821202111302115204999953034175405500005910BAIAMAN%20R.6304be05',
+          1000: 'https://app.mbank.kg/qr/#00020101021132500012c2c.mbank.kg01020210129967032801821202111302115204999953034175405600005910BAIAMAN%20R.6304f8a7',
+          2000: 'https://your-payment-link.example/mbank/2000',
+          5000: 'https://your-payment-link.example/mbank/5000',
+          10000: 'https://your-payment-link.example/mbank/10000'
+        }
+      },
+      'О!Банк': {
+        logo:'https://play-lh.googleusercontent.com/ZNZIBhYLAFKo5dZVTcLq5bLGKGyQXysxJrbrXZyeB6APYJWIs4zn1Ju9P3diZbhOIj0',
+        qr:'obank_qr.jpg',
+        paymentLinks: {
+          100: 'https://api.dengi.o.kg/#00020101021132680012p2p.dengi.kg01048580111255625701303410129967032801821202121302123409%D0%93%D0%A3%D0%9B%D0%98%D0%9F%D0%90%20%D0%91.5204739953034175405100005906O%21Bank63047690',
+          200: 'https://api.dengi.o.kg/#00020101021132680012p2p.dengi.kg01048580111264849204501510129967032801821202121302123409%D0%93%D0%A3%D0%9B%D0%98%D0%9F%D0%90%20%D0%91.5204739953034175405200005906O%21Bank63043CC5',
+          300: 'https://api.dengi.o.kg/#00020101021132680012p2p.dengi.kg01048580111274073404501510129967032801821202121302123409%D0%93%D0%A3%D0%9B%D0%98%D0%9F%D0%90%20%D0%91.5204739953034175405300005906O%21Bank630487DF',
+          400: 'https://api.dengi.o.kg/#00020101021132680012p2p.dengi.kg0104858₀₁₁₁₂₆₄₈₄₉₂₀₄₅₀₁₅₁₀₁₂₉₉₆₇₀₃₂₈₀₁₈₂₁₂₀₂₁₂₁₃₀₂₁₂₃₄₀₉%D₀%93%D₀%A3%D₀%9B%D₀%98%D₀%9F%D₀%9A%2０%D₀%91.5₂₀₄７₃₉９5₃₀₃４₁７５４₀₅４０００５９０６O%２１Bank63０４7EE4',
+          5００: 'https://api.dengi.o.kg/#０００２０１０１０２１１３２６８００１２p２p.dengi.kg０１０４８５８０１１１２５５６２５７０１３０３４１０１２９９６７０３２８０１８２１２０２１２１３０２１２３４₀９%D₀%９３%D₀%A3%D₀%９Ｂ%D₀%９８%D₀%９F%D₀%９A%２０%D₀%９１.５₂₀₄７₃₉９5₃₀₃４₁７５４₀₅５０００５９０６O%２１Bank63０４BEＯ５',
+          １０００: 'https://api.dengi.o.kg/#００ｏｏｏｏｏｏｏｏｏｏｏｏｏｏｏｏｏｏｏｏoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo',
+          ２０۰۰: 'https://your-payment-link.example/obank/2۰۰۰',
+          5000: 'https://your-payment-link.example/obank/5000',
+          10000: 'https://your-payment-link.example/obank/10000'
+        }
+      }
+    };
+
+    let selectedBank = 'MBank';
+
+    function openBankModal()    { bankModal.classList.add('active'); }
+    function closeBankModal()   { bankModal.classList.remove('active'); }
+    function openAmountModal()  { amountModal.classList.add('active'); }
+    function closeAmountModal() { amountModal.classList.remove('active'); }
+
+    function chooseBank(bank) {
+      selectedBank = bank;
+      closeBankModal();
+      openAmountModal();
+    }
+
+    function chooseAmount(amount) {
+      const bank = banks[selectedBank];
+      bankLogo.src = bank.logo;
+      bankNameEl.textContent = selectedBank;
+      sumText.textContent = amount.toLocaleString('ru-RU') + ' сом';
+      document.getElementById('qrImage').src = bank.qr;
+
+      const paymentLink = bank.paymentLinks?.[amount] || 'https://your-payment-link.example/placeholder';
+      payLinkBtn.href = paymentLink;
+      paymentHint.textContent = `Ссылка для оплаты: ${paymentLink}`;
+
+      closeAmountModal();
+      mainCard.style.display = 'none';
+      payCard.classList.add('active');
+    }
+
+    function downloadQR() {
+      const a = document.createElement('a');
+      a.href = banks[selectedBank].qr;
+      a.download = banks[selectedBank].qr;
+      a.click();
+    }
+
+    function goBack() {
+      payCard.classList.remove('active');
+      mainCard.style.display = '';
+    }
+
+    bankModal.addEventListener('click',   e => { if (e.target===bankModal)   closeBankModal(); });
+    amountModal.addEventListener('click', e => { if (e.target===amountModal) closeAmountModal(); });
+  </script>
+</body>
+</html>
